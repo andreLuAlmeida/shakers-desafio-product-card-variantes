@@ -1,0 +1,53 @@
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+
+<div class="product-card-custom" data-product-id="{{ product.id }}">
+    <div class="product-card-custom__image">
+        {% if product.featured_image %}
+            <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.title }}" loading="lazy">
+        {% endif %}
+    </div>
+
+    <div class="product-card-custom__info">
+
+        <h3 class="product-card-custom__title">
+            {{ product.title }}
+        </h3>
+
+        <p class="product-card-custom__price">
+            {{ product.selected_or_first_available_variant.price | money }}
+        </p>
+
+        <div class="product-card-custom__option">
+            <p>Cor</p>
+
+            {% for value in product.options_with_values[0].values %}
+                <button type="button" class="option-button" data-option-name="option1" data-option-value="{{ value }}">
+                    {{ value }}
+                </button>
+            {% endfor %}
+
+        </div>
+
+        <div class="product-card-custom__option">
+            <p>Tamanho</p>
+
+            {% for value in product.options_with_values[1].values %}
+                <button type="button" class="option-button" data-option-name="option2" data-option-value="{{ value }}">
+                    {{ value }}
+                </button>
+            {% endfor %}
+
+        </div>
+
+
+        <button class="add-to-cart-button" disabled>
+            Adicionar ao Carrinho
+        </button>
+
+        <script type="application/json" class="product-variants"    >
+            {{ product.variants | json }}
+        </script>
+    </div>         
+</div>
+
+{{ 'product-card.js' | asset_url | script_tag }}
