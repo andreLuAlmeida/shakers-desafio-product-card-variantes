@@ -1,3 +1,4 @@
+{% comment  %}  
 {% doc %}
   Product Information Content
 
@@ -111,7 +112,7 @@
 
   {{ additional_blocks }}
 </div>
-
+{% endcomment %}
 {% stylesheet %}
   .product-information {
     gap: var(--gap) 0;
@@ -315,3 +316,6 @@
     --sticky-header-offset: var(--header-height);
   }
 {% endstylesheet %}
+<div class="product-details">
+  {% render 'product-card-custom', product: product %}
+</div>
