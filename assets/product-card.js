@@ -68,12 +68,31 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    addButton.addEventListener('click', function () {
+    //Observação minha para a apresentação - se lembrar
+    addButton.addEventListener('click', async function () {
         if (!selectedVariantId) {
-        alert('Selecione Cor e Tamanho.');
-        return;
+            alert('Selecione Cor e Tamanho.');
+            return;
         }
-
-        console.log(selectedVariantId);
+        try {
+            const res = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                items: [{
+                    id: selectedVariantId,
+                    quantity: 1
+                }]
+            })
+            });
+            const json = await res.json();
+            console.log('Produto adicionado:', json);
+            alert('Produto adicionado ao carrinho!');
+        } catch (error) {
+            console.error(error);
+            alert('Não foi possível adicionar ao carrinho.');
+        }
     });
 });
